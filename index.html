@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Login Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS สำหรับการตกแต่งและ Animation */
+        * {
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* กล่องแสดงผลหลัก */
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+            /* Animation ตอนโหลดหน้าเว็บ */
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 { color: #333; margin-bottom: 20px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+        
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            margin-top: 15px;
+        }
+
+        button:hover { background-color: #5a6cd6; }
+        button:active { transform: scale(0.98); }
+
+        /* คลาสสำหรับซ่อน Element */
+        .hidden { display: none !important; }
+
+        /* ข้อความแจ้งเตือน Error */
+        #error-msg {
+            color: #ff4d4d;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Animation สั่นเมื่อใส่รหัสผิด */
+        .shake { animation: shake 0.4s; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+        }
+
+        /* หน้า Welcome */
+        .welcome-box {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .student-info {
+            background: #f4f4f9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            margin-top: 20px;
+        }
+        .student-info p { margin: 5px 0; color: #555;}
+    </style>
+</head>
+<body>
+
+    <div id="login-box" class="container">
+        <h2>เข้าสู่ระบบ</h2>
+        <input type="text" id="username" placeholder="ชื่อผู้ใช้ (Username)">
+        <input type="password" id="password" placeholder="รหัสผ่าน (Password)">
+        <div id="error-msg">Username หรือ Password ไม่ถูกต้อง!</div>
+        <button onclick="checkLogin()">Login</button>
+    </div>
+
+    <div id="welcome-box" class="container hidden welcome-box">
+        <h2>🎉 สวัสดี!</h2>
+        <div class="student-info">
+            <p><strong>ชื่อ-นามสกุล:</strong> ศรัณย์ ทวีศรี</p>
+            <p><strong>เลขที่:</strong> 09</p>
+        </div>
+        <button onclick="logout()" style="background-color: #ff4d4d;">ออกจากระบบ</button>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const loginBox = document.getElementById('login-box');
+            const errorMsg = document.getElementById('error-msg');
+
+            // ตรวจสอบ Username และ Password
+            if (user === 'admin' && pass === '123456') {
+                // กรณีถูกต้อง: ซ่อนหน้า Login และแสดงหน้า Welcome
+                loginBox.classList.add('hidden');
+                document.getElementById('welcome-box').classList.remove('hidden');
+            } else {
+                // กรณีผิดพลาด: แสดงข้อความ Error และเล่น Animation สั่น
+                errorMsg.style.display = 'block';
+                
+                // Reset animation ให้สามารถเล่นซ้ำได้
+                loginBox.classList.remove('shake');
+                void loginBox.offsetWidth; // Trigger reflow
+                loginBox.classList.add('shake');
+            }
+        }
+
+        function logout() {
+            // ล้างค่าที่กรอกไว้
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('error-msg').style.display = 'none';
+            
+            // สลับกลับไปหน้า Login
+            document.getElementById('welcome-box').classList.add('hidden');
+            document.getElementById('login-box').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
